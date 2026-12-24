@@ -1,0 +1,4 @@
+nufhe==0.0.3
+numpy==1.26.4
+pyopencl==2026.1.5
+reikna==0.8.0

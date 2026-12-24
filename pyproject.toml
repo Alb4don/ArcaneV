@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arcanev"
+version = "0.1.0"
+description = "A Brainfuck virtual machine that runs under fully homomorphic encryption"
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "nufhe==0.0.3",
+    "numpy>=1.26,<2",
+    "pyopencl>=2026.1.5",
+    "reikna==0.8.0",
+]
+
+[project.scripts]
+arcanev = "arcanev.cli:main"
+
+[tool.setuptools]
+packages = ["arcanev", "arcanev.contexts", "arcanev.testcases"]
+
+[tool.setuptools.package-data]
+arcanev = ["examples/*.bf"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"arcanev/testcases/*" = ["S101", "S311"]
+
+[tool.mypy]
+files = ["arcanev"]
+
+[[tool.mypy.overrides]]
+module = ["nufhe.*"]
+ignore_missing_imports = true
